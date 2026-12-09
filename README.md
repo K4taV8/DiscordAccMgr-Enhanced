@@ -567,5 +567,3 @@ Les outils, technologies et références associés au projet sont regroupés ci-
 > Il n'existe pas à proprement parler de feuille de route officielle. Ces pistes d'évolution sont identifiées à partir du code actuel.
 
 ---
-
-Les liens externes et le rendu des badges n'ont pas été vérifiés en ligne.
