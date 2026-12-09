@@ -36,6 +36,16 @@ axios.defaults.timeout = 15000;
 
 const { readJson, writeJson } = require('./persist.cjs');
 const { routeKeyFor, isSnowflake, isOp, isMessageBearingChannel } = require('./helpers.cjs');
+const { handleOrigineVerifiee } = require('./ipcOrigin.cjs');
+
+// SEC-01 : TOUS les handlers IPC passent par la verification d'origine. Un seul
+// point de cableage, applique aux inscriptions `ipcMain.handle`/`ipcMain.on`
+// ci-dessous : aucun handler n'a a se proteger lui-meme, et une future fenetre
+// distante ne pourra pas appeler une operation privilegiee.
+const ipcHandleBrut = ipcMain.handle.bind(ipcMain);
+const ipcOnBrut = ipcMain.on.bind(ipcMain);
+ipcMain.handle = (channel, listener) => handleOrigineVerifiee({ handle: ipcHandleBrut }, channel, listener);
+ipcMain.on = (channel, listener) => handleOrigineVerifiee({ handle: ipcOnBrut }, channel, listener);
 const { createTokenStore } = require('./tokenStore.cjs');
 const { loadDiscordClient } = require('./discordClientFactory.cjs');
 const { toggleDevTools } = require('./devTools.cjs');
@@ -294,7 +304,7 @@ async function discordMutate(method, path, { data, params } = {}) {
 // Indispensable pour lire la console quand un import reste bloque.
 // POSSIBLE 1 : cible EXPLICITEMENT mainWindow — une fenetre de prechauffage
 // cachee peut exister et ne doit jamais recevoir F12.
-ipcMain.handle('app:toggleDevTools', () => toggleDevTools(mainWindow));
+ipcMain.handle('app:toggleDevTools', () => (app.isPackaged ? false : toggleDevTools(mainWindow)));
 ipcMain.handle('discord:getGroups', async () => {
   const r = await discordFetch('GET', '/users/@me/channels');
   if (!r.success) return apiFailure(r);

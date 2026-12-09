@@ -11,7 +11,7 @@
 <p align="center">
   <img alt="Electron 43.8.12" src="https://img.shields.io/badge/Electron-43.8.12-47848F?logo=electron&logoColor=white&style=for-the-badge">
   <img alt="Node.js 22.18+" src="https://img.shields.io/badge/Node.js-22.18%2B-5FA04E?logo=nodedotjs&logoColor=white&style=for-the-badge">
-  <img alt="Version 1.5.6" src="https://img.shields.io/badge/Version-1.5.6-8E95E1?style=for-the-badge">
+  <img alt="Version 1.5.7" src="https://img.shields.io/badge/Version-1.5.7-8E95E1?style=for-the-badge">
   <img alt="ESM and CJS stack" src="https://img.shields.io/badge/Stack-ESM_%7C_CJS-8E95E1?style=for-the-badge">
   <img alt="Discord API v9" src="https://img.shields.io/badge/API-Discord_v9-5865F2?style=for-the-badge">
   <img alt="node:test suite" src="https://img.shields.io/badge/Tests-node%3Atest-3BA55D?style=for-the-badge">

@@ -3,6 +3,7 @@ import { escHtml } from './emojiUtils.js';
 import { humanDelay, sleep } from './delay.js';
 import { scanLimiter, deleteLimiter } from './rateLimiter.js';
 import { showNotification } from './ui.js';
+import { hasDeletableContent } from './messageContent.js';
 
 // BUG-014 : les messages système (dont les APPELS, type 3) sont refusés à la
 // suppression par Discord. `isDeletable` (côté main) ne regarde que l'auteur :
@@ -135,14 +136,11 @@ export async function deleteDMMessages({
         if (!isDeletableMessageType(msg.type)) return false;
         if (isGroup) {
           if (!msg.author || msg.author.id !== currentUserId) return false;
-          // BUG-01 : msg.type est un entier Discord, pas une chaîne — la
-          // comparaison à 'VOICE_MESSAGE' était morte. Les messages vocaux sont
-          // portés par attachments (audio), déjà couverts ci-dessous.
-          return (
-            (typeof msg.content === 'string' && msg.content.trim().length > 0) ||
-            (msg.attachments || 0) > 0 ||
-            (msg.embeds || 0) > 0
-          );
+          // BUG-FWD-001 : les messages transférés (Discord Forward) ont content vide
+          // et portent leur texte/pièces jointes dans message_snapshots. Le
+          // prédicat partagé couvre aussi sticker_items et message_reference,
+          // comme le scan serveur — sans quoi le forward reste invisible.
+          return hasDeletableContent(msg);
         } else {
           return msg.isDeletable;
         }

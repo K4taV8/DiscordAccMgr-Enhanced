@@ -139,7 +139,7 @@ export const showInfoModal = async () => {
       <div class="modal-icon"><img class="modal-logo" src="assets/logo.png" alt="" loading="lazy"></div>
       <div class="info-head-copy">
         <h2>Discord Account Manager - Enhanced</h2>
-        <span class="version-badge">Version ${escHtml(versionText || '1.5.6')}</span>
+        <span class="version-badge">Version ${escHtml(versionText || '1.5.7')}</span>
       </div>
     </div>
     <p class="info-description">Application de bureau pour gérer son propre compte Discord : nettoyage, serveurs, MP, groupes, archives et médias. Basé sur Discord Account Manager, créé par Bherl1.</p>

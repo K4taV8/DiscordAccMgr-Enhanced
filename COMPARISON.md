@@ -2,7 +2,7 @@
 
 ---
 
-Comparaison factuelle entre le code original de **Bherl1** (`DiscordAccMgr-main`, version **1.5.6**) et le fork **Discord Account Manager - Enhanced** (`A - D.A.M-E-MAIN`, version **1.5.6**). Les constats viennent du code source, pas d'un benchmark d'exécution.
+Comparaison factuelle entre le code original de **Bherl1** (`DiscordAccMgr-main`, version **1.5.6**) et le fork **Discord Account Manager - Enhanced** (`A - D.A.M-E-MAIN`, version **1.5.7**). Les constats viennent du code source, pas d'un benchmark d'exécution.
 
 > [!NOTE]
 > Le fork reprend l'idée et le cadre du projet original. Ce document liste les différences vérifiables, sans dénigrer le travail de Bherl1.

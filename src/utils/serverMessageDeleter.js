@@ -1,6 +1,7 @@
 import { fmt, autoConcurrency, createTaskPanel, setTaskActionClose } from './serverTaskUtils.js';
 import { scanLimiter, deleteLimiter } from './rateLimiter.js';
 import { confirmAction } from './ui.js';
+import { hasDeletableContent } from './messageContent.js';
 import {
   OP_MESSAGES, loadCheckpoint, saveCheckpoint, clearCheckpoint, newCheckpoint, touch,
   loadWatermark, saveWatermark, watermarkFresh,
@@ -77,14 +78,11 @@ export async function scanSegment(channel, uid, electronAPI, isCancelled, before
     if (newestId === null && beforeId === null) newestId = result.messages[0].id;
 
     for (const msg of result.messages) {
-      if (msg.author?.id === uid) {
-        const hasContent = (typeof msg.content === 'string' && msg.content.trim().length > 0)
-          || (msg.attachments || 0) > 0
-          || (msg.sticker_items || 0) > 0
-          || (msg.embeds || 0) > 0
-          || (msg.message_snapshots || 0) > 0
-          || msg.message_reference;
-        if (hasContent) found.push({ channelId: channel.id, msg });
+      // BUG-FWD-001 : prédicat partagé avec le scan MP/groupe, pour que les
+      // messages transférés (snapshots), stickers et réponses soient détectés
+      // de façon identique dans tous les parcours de nettoyage.
+      if (msg.author?.id === uid && hasDeletableContent(msg)) {
+        found.push({ channelId: channel.id, msg });
       }
     }
     if (result.messages.length < 100) break;

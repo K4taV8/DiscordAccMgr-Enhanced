@@ -1,7 +1,7 @@
 {
   "name": "discord-account-manager",
   "private": true,
-  "version": "1.5.6",
+  "version": "1.5.7",
   "description": "A powerful and user-friendly Discord account manager built with Electron.js.",
   "type": "module",
   "main": "electron/main.cjs",
@@ -11,9 +11,11 @@
     "typecheck": "tsc --noEmit",
     "test:coverage": "node --experimental-test-coverage --test \"test/*.test.js\"",
     "audit:sca": "npm audit --omit=dev",
+    "audit:securite": "node scripts/audit-securite.cjs",
     "package": "electron-builder",
     "package:portable": "node -e \"require('fs').writeFileSync('.portable','')\" && electron-builder --win dir && node -e \"require('fs').unlinkSync('.portable')\"",
     "verify:asar": "node scripts/verifier-asar.cjs",
+    "verify:fuses": "node scripts/verifier-fuses.cjs",
     "postinstall": "electron-builder install-app-deps"
   },
   "dependencies": {
@@ -48,6 +50,13 @@
         "dir"
       ],
       "icon": "assets/logo.png"
+    },
+    "electronFuses": {
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "enableNodeCliInspectArguments": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "runAsNode": false
     },
     "directories": {
       "output": "dist"
