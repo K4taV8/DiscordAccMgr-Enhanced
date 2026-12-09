@@ -1,4 +1,4 @@
-# ` 🫐 `︲Discord Account Manager - Enhanced.
+# ` 📘 `︲Discord Account Manager - Enhanced.
 
 <p align="center">
   <img src="assets/logo.png" alt="Discord Account Manager - Enhanced logo" width="120">
@@ -246,7 +246,26 @@ These prerequisites are for **building** `DAM-E-P` and for **development**. To u
 
 ---
 
-#### ` 📦 `︲Option A — Build the portable `DAM-E-P` folder.
+#### ` 📦 `︲Option A — Use the portable version (recommended).
+
+You downloaded an archive from the repository's **Releases** section (`.zip`, `.tar` or `.7z`). No installation, no command line.
+
+1️⃣︲**Extract the archive.**
+Right-click the downloaded file → **Extract all** (or open the `.7z` with NanaZip/7-Zip). You get a **`DAM-E-P`** folder.
+
+2️⃣︲**Open the `DAM-E-P` folder.**
+
+3️⃣︲**Double-click `Discord Account Manager.exe`.**
+
+That's it. No installer, no Node.js, no administrator rights. The application runs directly.
+
+> [!NOTE]
+> **The `DAM-E-P` folder IS the application.** You can move it, copy it to a USB drive or delete it without leaving anything behind. All your data (accounts, encrypted tokens, caches, media) is created in `DAM-E-P\data`, next to the executable. To back up the application, simply copy the whole `DAM-E-P` folder.
+
+<details>
+<summary>🛠️︲Option B — Build `DAM-E-P` yourself from the sources.</summary>
+
+Only useful if you want to rebuild the application from the code. **Not needed to use the portable version.**
 
 1️⃣︲**Download the repository as a ZIP.**
 On GitHub, click **Code** → **Download ZIP**.
@@ -275,13 +294,12 @@ npm run package:portable
 Open `dist`, copy the `win-unpacked` folder to the repository root, then rename it **`DAM-E-P`**.
 
 7️⃣︲**Launch the application.**
-Open `DAM-E-P` and double-click **`Discord Account Manager.exe`**. The folder can be moved, copied to a USB drive or deleted without installation.
+Open `DAM-E-P` and double-click **`Discord Account Manager.exe`**.
 
-> [!NOTE]
-> The build requires two copy-paste commands; after that, `DAM-E-P` runs with no command and no installation. `DAM-E-P\data` contains all local data: accounts, encrypted tokens, caches, logs and media. To back up or move the application, copy the entire `DAM-E-P` folder.
+</details>
 
 <details>
-<summary>💻︲Option B — Run from source (development).</summary>
+<summary>💻︲Option C — Run from source (development).</summary>
 
 1️⃣︲**Get the repository.**
 
