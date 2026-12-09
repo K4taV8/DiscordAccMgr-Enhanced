@@ -1,4 +1,4 @@
-# ` 🫐 `︲Discord Account Manager - Enhanced.
+# ` 📘 `︲Discord Account Manager - Enhanced.
 
 <p align="center">
   <img src="assets/logo.png" alt="Logo Discord Account Manager - Enhanced" width="120">
@@ -214,7 +214,26 @@ Ces prérequis concernent la **génération** de `DAM-E-P` et le **développemen
 
 ---
 
-#### ` 📦 `︲Option A — Générer la version portable `DAM-E-P`.
+#### ` 📦 `︲Option A — Utiliser la version portable (recommandé).
+
+Tu as téléchargé une archive dans la section **Releases** du dépôt (` .zip`, `.tar` ou `.7z`). Aucune installation, aucune commande.
+
+1️⃣︲**Extraire l'archive.**
+Clic droit sur le fichier téléchargé → **Extraire tout** (ou ouvrir le `.7z` avec NanaZip/7-Zip). Tu obtiens un dossier **`DAM-E-P`**.
+
+2️⃣︲**Ouvrir le dossier `DAM-E-P`.**
+
+3️⃣︲**Double-cliquer sur `Discord Account Manager.exe`.**
+
+C'est tout. Aucun installateur, aucun Node.js, aucun compte administrateur. L'application se lance directement.
+
+> [!NOTE]
+> **Le dossier `DAM-E-P` est l'application.** Tu peux le déplacer, le copier sur une clé USB ou le supprimer sans rien laisser derrière toi. Toutes tes données (comptes, jetons chiffrés, caches, médias) sont créées dans `DAM-E-P\data`, à côté de l'exécutable. Pour sauvegarder l'application, copie simplement le dossier `DAM-E-P` en entier.
+
+<details>
+<summary>🛠️︲Option B — Générer soi-même `DAM-E-P` depuis les sources.</summary>
+
+Utile seulement si tu veux reconstruire l'application à partir du code. **Pas nécessaire pour utiliser la version portable.**
 
 1️⃣︲**Télécharger le dépôt en ZIP.**
 Sur GitHub, cliquer sur **Code** → **Download ZIP**.
@@ -243,13 +262,12 @@ npm run package:portable
 Ouvrir `dist`, copier le dossier `win-unpacked` à la racine du dépôt, puis le renommer **`DAM-E-P`**.
 
 7️⃣︲**Lancer l'application.**
-Ouvrir `DAM-E-P` et double-cliquer sur **`Discord Account Manager.exe`**. Le dossier peut être déplacé, copié sur une clé USB ou supprimé sans installation.
+Ouvrir `DAM-E-P` et double-cliquer sur **`Discord Account Manager.exe`**.
 
-> [!NOTE]
-> La génération demande deux commandes à copier-coller ; ensuite, `DAM-E-P` se lance sans commande ni installation. `DAM-E-P\data` contient toutes les données locales : comptes, jetons chiffrés, caches, journaux et médias. Pour sauvegarder ou déplacer l'application, copier le dossier `DAM-E-P` en entier.
+</details>
 
 <details>
-<summary>💻︲Option B — Lancer depuis les sources (développement).</summary>
+<summary>💻︲Option C — Lancer depuis les sources (développement).</summary>
 
 1️⃣︲**Récupérer le dépôt.**
 
@@ -567,3 +585,5 @@ Les outils, technologies et références associés au projet sont regroupés ci-
 > Il n'existe pas à proprement parler de feuille de route officielle. Ces pistes d'évolution sont identifiées à partir du code actuel.
 
 ---
+
+Les liens externes et le rendu des badges n'ont pas été vérifiés en ligne.
